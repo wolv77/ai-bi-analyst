@@ -1,0 +1,20 @@
+from google import genai
+
+from app.core.config import settings
+
+client = genai.Client(
+    api_key=settings.GEMINI_API_KEY
+)
+
+
+def ask_llm(prompt: str) -> str:
+    """
+    Send a prompt to Gemini and return the response.
+    """
+
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=prompt
+    )
+
+    return response.text
